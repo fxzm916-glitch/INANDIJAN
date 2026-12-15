@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
   workflow_dispatch:
 
 permissions:
@@ -34,8 +33,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Type check
+        run: npm run lint
+
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          ls -la dist dist/assets
 
       - name: Upload dist artifact to GitHub Pages
         uses: actions/upload-pages-artifact@v3
