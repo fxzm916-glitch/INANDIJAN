@@ -463,7 +463,12 @@ async function startServer() {
     res.sendFile(targetPath);
   });
 
-  // Mount Vite middleware in development, or serve dist/ in production
+  // Redirect root '/' to the configured base path '/INANDIJAN/'
+  app.get('/', (_req: Request, res: Response) => {
+    res.redirect(302, '/INANDIJAN/');
+  });
+
+  // Mount Vite middleware in development, or serve dist/ under '/INANDIJAN' in production
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -473,8 +478,8 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
+    app.use('/INANDIJAN', express.static(distDir));
+    app.get('/INANDIJAN/*', (_req: Request, res: Response) => {
       res.sendFile(path.resolve(distDir, 'index.html'));
     });
   }

@@ -4,6 +4,7 @@ import {
   ACCOMMODATION_ROWS,
   ACCOMMODATION_TOTALS,
   AccommodationRow,
+  ANDIJAN_IMAGES,
   CERTIFIED_CATALOGUE_HOTELS,
   CertifiedCatalogueHotel,
   DATA_SOURCES,
@@ -165,12 +166,37 @@ export interface SiteContent {
   sources: SourceMetadata[];
 }
 
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || '')
+  .trim()
+  .replace(/\/+$/, '');
+
+function apiUrl(endpoint: string): string {
+  return `${API_BASE}${endpoint}`;
+}
+
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') || '';
+  return ct.toLowerCase().includes('application/json');
+}
+
+function normalizeAssetUrl(url: string): string {
+  if (!url) return url;
+  if (url.startsWith('/src/assets/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    return `${base.replace(/\/+$/, '')}${url}`;
+  }
+  if (url.startsWith('/api/uploads/') && API_BASE) {
+    return `${API_BASE}${url}`;
+  }
+  return url;
+}
+
 export function createDefaultSiteContent(): SiteContent {
-  const jomeImg = '/src/assets/images/andijan_jome_mosque_1797310887080.jpg';
-  const boburImg = '/src/assets/images/andijan_bobur_park_1797310887268.jpg';
-  const xonobodImg = '/src/assets/images/andijan_xonobod_mountains_1797310889360.jpg';
-  const imomImg = '/src/assets/images/andijan_imom_ota_1797310888592.jpg';
-  const reservoirImg = '/src/assets/images/andijan_reservoir_nature_1797310889871.jpg';
+  const jomeImg = ANDIJAN_IMAGES.jome;
+  const boburImg = ANDIJAN_IMAGES.bobur;
+  const xonobodImg = ANDIJAN_IMAGES.xonobod;
+  const imomImg = ANDIJAN_IMAGES.imom;
+  const reservoirImg = ANDIJAN_IMAGES.reservoir;
 
   return {
     hero: {
@@ -274,20 +300,30 @@ export function createDefaultSiteContent(): SiteContent {
 function mergeWithDefaults(saved: Partial<SiteContent> | null): SiteContent {
   const def = createDefaultSiteContent();
   if (!saved) return def;
+  const mergedBackgrounds = {
+    ...def.sectionBackgrounds,
+    ...(saved.sectionBackgrounds || {}),
+  };
+  (Object.keys(mergedBackgrounds) as Array<keyof SectionBackgroundMap>).forEach((k) => {
+    const val = mergedBackgrounds[k];
+    if (typeof val === 'string') {
+      mergedBackgrounds[k] = normalizeAssetUrl(val);
+    }
+  });
+
   return {
     hero: {
       ...def.hero,
       ...(saved.hero || {}),
-      slides: Array.isArray(saved.hero?.slides) ? saved.hero.slides : def.hero.slides,
+      slides: (Array.isArray(saved.hero?.slides) ? saved.hero.slides : def.hero.slides).map(
+        (slide) => ({ ...slide, url: normalizeAssetUrl(slide.url) })
+      ),
       stats: Array.isArray(saved.hero?.stats) ? saved.hero.stats : def.hero.stats,
       quickCards: Array.isArray(saved.hero?.quickCards)
         ? saved.hero.quickCards
         : def.hero.quickCards,
     },
-    sectionBackgrounds: {
-      ...def.sectionBackgrounds,
-      ...(saved.sectionBackgrounds || {}),
-    },
+    sectionBackgrounds: mergedBackgrounds,
     foreignTourists: {
       ...def.foreignTourists,
       ...(saved.foreignTourists || {}),
@@ -313,7 +349,10 @@ function mergeWithDefaults(saved: Partial<SiteContent> | null): SiteContent {
         ? saved.hotelCapacity.distribution
         : def.hotelCapacity.distribution,
     },
-    starHotels: Array.isArray(saved.starHotels) ? saved.starHotels : def.starHotels,
+    starHotels: (Array.isArray(saved.starHotels) ? saved.starHotels : def.starHotels).map((h) => ({
+      ...h,
+      photo: typeof h.photo === 'string' ? normalizeAssetUrl(h.photo) : h.photo,
+    })),
     certifiedCatalogue: Array.isArray(saved.certifiedCatalogue)
       ? saved.certifiedCatalogue
       : def.certifiedCatalogue,
@@ -328,7 +367,9 @@ function mergeWithDefaults(saved: Partial<SiteContent> | null): SiteContent {
       ...def.stats2026,
       ...(saved.stats2026 || {}),
     },
-    destinations: Array.isArray(saved.destinations) ? saved.destinations : def.destinations,
+    destinations: (Array.isArray(saved.destinations) ? saved.destinations : def.destinations).map(
+      (d) => ({ ...d, image: normalizeAssetUrl(d.image) })
+    ),
     conclusions: Array.isArray(saved.conclusions) ? saved.conclusions : def.conclusions,
     sources: Array.isArray(saved.sources) ? saved.sources : def.sources,
   };
@@ -353,6 +394,7 @@ interface AdminStatus {
 interface SiteContentContextValue {
   content: SiteContent;
   isLoaded: boolean;
+  backendAvailable: boolean;
   isSaving: boolean;
   lastSavedAt: string | null;
   adminStatus: AdminStatus;
@@ -417,6 +459,7 @@ async function fileToOptimizedDataUrl(file: File): Promise<string> {
 export function SiteContentProvider({ children }: { children: React.ReactNode }) {
   const [content, setContent] = useState<SiteContent>(() => createDefaultSiteContent());
   const [isLoaded, setIsLoaded] = useState(false);
+  const [backendAvailable, setBackendAvailable] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [adminToken, setAdminToken] = useState<string | null>(null);
@@ -430,13 +473,16 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
 
   const refreshAdminStatus = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/status');
-      if (res.ok) {
+      const res = await fetch(apiUrl('/api/admin/status'));
+      if (res.ok && isJsonResponse(res)) {
         const data = (await res.json()) as AdminStatus;
         setAdminStatus(data);
+        setBackendAvailable(true);
+      } else {
+        setBackendAvailable(false);
       }
     } catch {
-      // Ignore network hiccup on initial load
+      setBackendAvailable(false);
     }
   }, []);
 
@@ -445,10 +491,10 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     (async () => {
       try {
         const [contentRes, statusRes] = await Promise.all([
-          fetch('/api/content'),
-          fetch('/api/admin/status'),
+          fetch(apiUrl('/api/content')),
+          fetch(apiUrl('/api/admin/status')),
         ]);
-        if (active && contentRes.ok) {
+        if (active && contentRes.ok && isJsonResponse(contentRes)) {
           const data = (await contentRes.json()) as {
             content: Partial<SiteContent> | null;
             updatedAt: string | null;
@@ -458,12 +504,15 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
             setLastSavedAt(data.updatedAt);
           }
         }
-        if (active && statusRes.ok) {
+        if (active && statusRes.ok && isJsonResponse(statusRes)) {
           const st = (await statusRes.json()) as AdminStatus;
           setAdminStatus(st);
+          setBackendAvailable(true);
+        } else if (active) {
+          setBackendAvailable(false);
         }
       } catch {
-        // Keep defaults
+        if (active) setBackendAvailable(false);
       } finally {
         if (active) setIsLoaded(true);
       }
@@ -484,11 +533,18 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
 
   const setupPin = useCallback(async (pin: string) => {
     try {
-      const res = await fetch('/api/admin/setup', {
+      const res = await fetch(apiUrl('/api/admin/setup'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin }),
       });
+      if (!isJsonResponse(res)) {
+        setBackendAvailable(false);
+        return {
+          ok: false,
+          error: 'Backend server ulanmagan (GitHub Pages statik hosting rejimi).',
+        };
+      }
       const data = (await res.json()) as {
         token?: string;
         mode?: AdminStatus['mode'];
@@ -512,11 +568,18 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
 
   const loginWithPin = useCallback(async (pin: string) => {
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin }),
       });
+      if (!isJsonResponse(res)) {
+        setBackendAvailable(false);
+        return {
+          ok: false,
+          error: 'Backend server ulanmagan (GitHub Pages statik hosting rejimi).',
+        };
+      }
       const data = (await res.json()) as {
         token?: string;
         mode?: AdminStatus['mode'];
@@ -542,7 +605,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     async (currentPin: string, newPin: string) => {
       if (!adminToken) return { ok: false, error: 'Avval admin sifatida kiring.' };
       try {
-        const res = await fetch('/api/admin/change-pin', {
+        const res = await fetch(apiUrl('/api/admin/change-pin'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -550,6 +613,9 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
           },
           body: JSON.stringify({ currentPin, newPin }),
         });
+        if (!isJsonResponse(res)) {
+          return { ok: false, error: 'Backend server javob bermadi.' };
+        }
         const data = (await res.json()) as { ok?: boolean; token?: string; error?: string };
         if (!res.ok || !data.token) {
           return { ok: false, error: data.error || 'PIN-kodni o‘zgartirib bo‘lmadi.' };
@@ -574,7 +640,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       setIsSaving(true);
       setContent(next);
       try {
-        const res = await fetch('/api/admin/content', {
+        const res = await fetch(apiUrl('/api/admin/content'), {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -582,6 +648,9 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
           },
           body: JSON.stringify({ content: next }),
         });
+        if (!isJsonResponse(res)) {
+          return { ok: false, error: 'Backend server ulanmagan.' };
+        }
         const data = (await res.json()) as { ok?: boolean; updatedAt?: string; error?: string };
         if (!res.ok) {
           if (res.status === 401) setAdminToken(null);
@@ -602,7 +671,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     if (!adminToken) return { ok: false, error: 'Admin ruxsati yo‘q.' };
     setIsSaving(true);
     try {
-      const res = await fetch('/api/admin/reset', {
+      const res = await fetch(apiUrl('/api/admin/reset'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${adminToken}` },
       });
@@ -627,7 +696,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       }
       try {
         const dataUrl = await fileToOptimizedDataUrl(file);
-        const res = await fetch('/api/admin/upload', {
+        const res = await fetch(apiUrl('/api/admin/upload'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -635,12 +704,15 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
           },
           body: JSON.stringify({ dataUrl }),
         });
+        if (!isJsonResponse(res)) {
+          return { ok: false, error: 'Backend server ulanmagan.' };
+        }
         const data = (await res.json()) as { url?: string; error?: string };
         if (!res.ok || !data.url) {
           if (res.status === 401) setAdminToken(null);
           return { ok: false, error: data.error || 'Rasmni yuklab bo‘lmadi.' };
         }
-        return { ok: true, url: data.url };
+        return { ok: true, url: normalizeAssetUrl(data.url) };
       } catch (err) {
         return {
           ok: false,
@@ -653,10 +725,12 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
 
   const deleteUploadedImage = useCallback(
     async (url: string) => {
-      if (!adminToken || !url.startsWith('/api/uploads/')) return;
-      const filename = url.replace('/api/uploads/', '');
+      if (!adminToken) return;
+      const idx = url.indexOf('/api/uploads/');
+      if (idx === -1) return;
+      const filename = url.slice(idx + '/api/uploads/'.length);
       try {
-        await fetch(`/api/admin/uploads/${encodeURIComponent(filename)}`, {
+        await fetch(apiUrl(`/api/admin/uploads/${encodeURIComponent(filename)}`), {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${adminToken}` },
         });
@@ -672,6 +746,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       value={{
         content,
         isLoaded,
+        backendAvailable,
         isSaving,
         lastSavedAt,
         adminStatus,

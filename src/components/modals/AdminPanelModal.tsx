@@ -142,6 +142,7 @@ const LABEL_CLASS =
 export function AdminPanelModal() {
   const {
     content,
+    backendAvailable,
     isSaving,
     lastSavedAt,
     adminStatus,
@@ -151,6 +152,7 @@ export function AdminPanelModal() {
     openAdmin,
     closeAdmin,
     setAdminTab,
+    refreshAdminStatus,
     setupPin,
     loginWithPin,
     changePin,
@@ -532,10 +534,36 @@ export function AdminPanelModal() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              void handlePinSubmit();
+              if (backendAvailable) void handlePinSubmit();
             }}
-            className="p-6 space-y-6"
+            className="p-6 space-y-5"
           >
+            {!backendAvailable && (
+              <div className="p-4 rounded-xl bg-[#FAF6EC] border border-[#E5D7B1] text-xs text-[#4C3D19] space-y-2 leading-relaxed">
+                <p className="font-semibold text-[#0F2E22]">
+                  Statik hosting rejimi (GitHub Pages)
+                </p>
+                <p>
+                  Ushbu sayt hozir statik hostingda ishlamoqda. Admin PIN-kod tekshiruvi,
+                  ma’lumotlarni serverga doimiy saqlash (<code className="font-mono">/api/admin/content</code>)
+                  va rasmlarni yuklash (<code className="font-mono">/api/admin/upload</code>)
+                  Node.js Express backend serverini talab qiladi.
+                </p>
+                <p>
+                  To‘liq admin tahrirlash uchun loyihani Node.js serverida (<code className="font-mono">npm run start</code>)
+                  ishga tushiring yoki <code className="font-mono">VITE_API_BASE_URL</code> orqali
+                  backend manzilini ulang.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void refreshAdminStatus()}
+                  className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F2E22] text-[#F7F4EC] text-[11px] font-semibold hover:bg-[#1B5E43] transition-colors cursor-pointer"
+                >
+                  Server ulanishini qayta tekshirish
+                </button>
+              </div>
+            )}
+
             <p className="text-sm text-[#4F5D55] leading-relaxed text-center">
               {isSetup
                 ? 'Ilk marta kirishda o‘zingiz uchun 3 xonali PIN-kod tanlang. Keyinchalik barcha ma’lumot va rasmlarni shu kod bilan tahrirlaysiz.'
@@ -549,9 +577,11 @@ export function AdminPanelModal() {
                 setPinInput(v);
                 setPinError(null);
               }}
-              onSubmit={() => void handlePinSubmit()}
-              disabled={pinBusy}
-              autoFocus
+              onSubmit={() => {
+                if (backendAvailable) void handlePinSubmit();
+              }}
+              disabled={pinBusy || !backendAvailable}
+              autoFocus={backendAvailable}
             />
 
             {pinError && (
@@ -562,10 +592,12 @@ export function AdminPanelModal() {
 
             <button
               type="submit"
-              disabled={pinBusy || pinInput.length < 3}
+              disabled={!backendAvailable || pinBusy || pinInput.length < 3}
               className="w-full py-3 rounded-xl bg-[#0F2E22] text-[#F7F4EC] text-sm font-semibold hover:bg-[#1B5E43] disabled:opacity-50 transition-colors cursor-pointer"
             >
-              {pinBusy
+              {!backendAvailable
+                ? 'Backend server ulanmagan'
+                : pinBusy
                 ? 'Tekshirilmoqda...'
                 : isSetup
                 ? 'PIN-kodni saqlash va kirish'
