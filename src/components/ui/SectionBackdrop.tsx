@@ -19,15 +19,19 @@ const TONE_OVERLAY: Record<BackdropTone, string> = {
     'bg-gradient-to-b from-[#0F2E22]/90 via-[#0F2E22]/82 to-[#091D15]/92',
 };
 
-export function SectionBackdrop({ imageUrl, tone }: SectionBackdropProps) {
+function SectionBackdropInner({
+  imageUrl,
+  tone,
+}: {
+  imageUrl: string;
+  tone: BackdropTone;
+}) {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-
-  if (!imageUrl) return null;
 
   return (
     <div
@@ -48,4 +52,9 @@ export function SectionBackdrop({ imageUrl, tone }: SectionBackdropProps) {
       <div className={`absolute inset-0 ${TONE_OVERLAY[tone]}`} />
     </div>
   );
+}
+
+export function SectionBackdrop({ imageUrl, tone }: SectionBackdropProps) {
+  if (!imageUrl) return null;
+  return <SectionBackdropInner imageUrl={imageUrl} tone={tone} />;
 }

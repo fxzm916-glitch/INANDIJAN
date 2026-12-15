@@ -488,6 +488,17 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     let active = true;
+    const isStaticGithubPages =
+      !API_BASE &&
+      typeof window !== 'undefined' &&
+      window.location.hostname.endsWith('.github.io');
+
+    if (isStaticGithubPages) {
+      setBackendAvailable(false);
+      setIsLoaded(true);
+      return;
+    }
+
     (async () => {
       try {
         const [contentRes, statusRes] = await Promise.all([
