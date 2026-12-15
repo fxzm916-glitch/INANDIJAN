@@ -1,0 +1,890 @@
+# MASTER WEBSITE DEVELOPMENT PROMPT
+# PROJECT: INANDIJAN
+## ANDIJAN REGION TOURISM STATISTICS & ANALYTICS PLATFORM
+
+### 1. PROJECT OVERVIEW
+
+Create a premium, modern, highly interactive tourism statistics and analytics website named **INANDIJAN**.
+
+The platform must present comprehensive tourism statistics, accommodation infrastructure, hotel information, certified accommodation facilities, international hotel brands, Halal-Friendly hotels, tourism development indicators, and regional tourism analytics for **Andijan Region, Uzbekistan**.
+
+The project must be designed as an official-looking, professional regional tourism intelligence platform.
+
+IMPORTANT LANGUAGE REQUIREMENT:
+
+- The development instructions are written in English.
+- The entire website must be displayed in Uzbek language only.
+- All menus, navigation labels, section titles, descriptions, statistics, charts, tables, tooltips, filters, buttons, notifications, admin interface, and PDF reports must be in Uzbek.
+- Do not display English interface labels.
+- The project name must always remain **INANDIJAN**.
+- Do not rename the project or expand its geographical scope beyond Andijan Region.
+
+### 2. DESIGN AND VISUAL IDENTITY
+
+Create a sophisticated visual experience inspired by premium international tourism dashboards, modern data intelligence platforms, and high-end regional tourism websites.
+
+Design direction:
+
+- Premium editorial design.
+- Modern Bento Grid layout.
+- Glassmorphism cards.
+- Soft shadows and layered surfaces.
+- Smooth transitions between sections.
+- Elegant typography.
+- Interactive data visualizations.
+- Large photographic backgrounds.
+- Modern statistical dashboard components.
+- Responsive layouts for desktop, tablet, and mobile.
+
+Color palette:
+
+- Primary: deep forest green.
+- Secondary: emerald green.
+- Background: warm white and soft ivory.
+- Accent: natural sand and muted gold.
+- Text: dark charcoal and neutral grey.
+- Charts: harmonious green, olive, gold, and neutral shades.
+
+Avoid excessive bright colors, especially dominant blue and red.
+
+Typography:
+
+Use Manrope, DM Sans, or similar premium modern fonts.
+
+### 3. REAL PHOTOGRAPHY — CRITICAL REQUIREMENT
+
+The website MUST contain real photographs of Andijan Region.
+
+Do not create empty image containers.
+Do not use blank gradient rectangles instead of photographs.
+Do not use unrelated stock photographs as if they were Andijan landmarks.
+Do not leave broken image icons.
+
+Use real photographs of:
+
+- Andijan city.
+- Babur Memorial Park.
+- Jome Mosque of Andijan.
+- Andijan historical and cultural landmarks.
+- Khanabad recreation areas.
+- Imam Ota pilgrimage destination.
+- Andijan reservoirs and natural landscapes.
+- Regional mountains and recreation destinations.
+- Traditional architecture.
+- Local tourism and hospitality infrastructure.
+
+Image requirements:
+
+1. Use real image files from reliable sources such as Wikimedia Commons, official tourism websites, and verified public image repositories.
+2. Verify that each image URL actually opens an image.
+3. Prefer downloading the image files and storing them locally in the project's `/assets/images/` folder.
+4. Use local image paths in the HTML whenever possible.
+5. Include image attribution and licensing information where required.
+6. Add lazy loading for gallery images.
+7. Add meaningful Uzbek alt text.
+8. Add a visually attractive fallback design if an image cannot load.
+9. Never use an image URL without checking its availability.
+10. The hero section must contain a real Andijan photograph, not just a gradient background.
+
+The photography should make the website visually rich and immediately recognizable as a platform about Andijan Region.
+
+### 4. WEBSITE NAVIGATION AND MAIN SECTIONS
+
+Create a fixed top navigation bar with smooth scrolling and active-section highlighting.
+
+Main navigation:
+
+1. Bosh sahifa
+2. Turistik oqim
+3. Ichki turizm
+4. Joylashtirish vositalari
+5. Mehmonxonalar statistikasi
+6. Yulduzli mehmonxonalar
+7. Sertifikatlangan mehmonxonalar
+8. Halal-Friendly mehmonxonalar
+9. Xalqaro mehmonxona brendlari
+10. 2026-yil statistikasi
+11. Turistik manzillar
+12. Tahlil va xulosalar
+13. Ma’lumotlar manbalari
+
+Each navigation item must lead to its corresponding section.
+
+Use smooth scrolling, animated transitions, and a responsive mobile navigation menu.
+
+---
+
+# 5. HOMEPAGE — MAIN DASHBOARD
+
+Create an impressive hero section.
+
+Main title:
+
+**ANDIJON VILOYATI TURIZM STATISTIKASI**
+
+Subtitle:
+
+"Andijon viloyatining turistik salohiyati, sayyohlar oqimi, mehmonxona infratuzilmasi va turizm rivojlanish ko‘rsatkichlari."
+
+Display a large real photograph of Andijan Region.
+
+Add floating statistical cards:
+
+- 499,7 ming — 2024-yil xorijiy sayyohlar.
+- 1 469 ming — 2024-yil ichki sayyohlar.
+- 175 ta — 2025-yil 1-sentabr holatidagi joylashtirish obyektlari.
+- 4 305 ta — 2025-yil 1-sentabr holatidagi joylashtirish o‘rinlari.
+
+Create animated numerical counters.
+
+The hero section must look premium and visually impressive.
+
+Add quick statistical cards:
+
+- Xorijiy sayyohlar.
+- Ichki sayyohlar.
+- Mehmonxonalar.
+- Joylashtirish obyektlari.
+- Xonalar soni.
+- Joylashtirish o‘rinlari.
+
+---
+
+# 6. FOREIGN TOURIST FLOW
+
+Section title:
+
+**XORJIY SAYYОHLAR OQIMI**
+
+Present the following data exactly.
+
+### 6.1. 2024-YIL YAKUNLARI
+
+| Ko‘rsatkich | Miqdor |
+|---|---:|
+| 2023-yilda xorijiy sayyohlar | 154,8 ming |
+| 2024-yilda xorijiy sayyohlar | 499,7 ming |
+| O‘sish sur’ati | 322,8% |
+
+Display an animated comparison chart.
+
+Show the growth from 154,8 thousand in 2023 to 499,7 thousand in 2024.
+
+Include this analytical text:
+
+"2024-yilda Andijon viloyatiga 499,7 ming nafar xorijiy sayyoh tashrif buyurgan. Bu 2023-yilga nisbatan sezilarli o‘sishni anglatadi."
+
+### 6.2. 2025-YIL YANVAR–AVGUST
+
+| Ko‘rsatkich | Miqdor |
+|---|---:|
+| 2024-yil yanvar–avgust | 284,1 ming |
+| 2025-yil yanvar–avgust | 345,8 ming |
+| O‘sish sur’ati | 121,7% |
+
+Display a comparison chart.
+
+Include:
+
+"2025-yilning dastlabki sakkiz oyida xorijiy sayyohlar oqimi o‘tgan yilning mos davriga nisbatan 21,7% oshgan."
+
+### 6.3. ANALYTICAL CONCLUSION
+
+" Andijon viloyatida xorijiy sayyohlar oqimi 2024-yilda keskin o‘sgan. 2025-yilning dastlabki sakkiz oyida ham ijobiy dinamika saqlangan."
+
+Use a visual growth indicator and year comparison cards.
+
+---
+
+# 7. DOMESTIC TOURISM
+
+Section title:
+
+**ICHKI TURIZM KO‘RSATKICHLARI**
+
+### 7.1. 2024-YIL
+
+| Ko‘rsatkich | Reja | Amalda | Bajarilishi |
+|---|---:|---:|---:|
+| Ichki sayyohlar | 1 441 ming | 1 469 ming | 102,0% |
+
+Include:
+
+"2024-yilda Andijon viloyatida 1 mln 469 ming nafar ichki sayyohning sayohati tashkil etilgan."
+
+### 7.2. 2025-YIL YANVAR–AVGUST
+
+| Ko‘rsatkich | Reja | Amalda | Bajarilishi |
+|---|---:|---:|---:|
+| Ichki sayyohlar | 1 099,6 ming | 1 163,8 ming | 105,8% |
+
+Include:
+
+"2025-yilning dastlabki sakkiz oyida ichki sayyohlar soni reja ko‘rsatkichidan 64,2 ming nafarga ko‘p bo‘lgan."
+
+### 7.3. ANALYTICAL CONCLUSION
+
+"Ichki turizm bo‘yicha Andijon viloyatida ham 2024-yilda, ham 2025-yilning dastlabki sakkiz oyida reja ortig‘i bilan bajarilgan."
+
+Visual requirements:
+
+- Plan versus actual bar charts.
+- Percentage completion indicators.
+- Animated progress bars.
+- Separate 2024 and 2025 comparison cards.
+
+---
+
+# 8. ACCOMMODATION FACILITIES STATISTICS
+
+Section title:
+
+**JOYLASHTIRISH VOSITALARI STATISTIKASI**
+
+Create a comprehensive accommodation infrastructure dashboard.
+
+Accommodation categories:
+
+- Mehmonxonalar.
+- Apart-otellar.
+- Butik-otellar.
+- Motellar.
+- Spa-mehmonxonalar.
+- Oilaviy mehmon uylari.
+- Xostellar.
+- Sanatoriy va sog‘lomlashtirish obyektlari.
+- Boshqa joylashtirish vositalari.
+
+## 8.1. 2024-YIL YAKUNLARI
+
+Total accommodation facilities: 162.
+
+| Joylashtirish vositasi turi | Obyektlar soni | Xonalar soni | Joylar soni |
+|---|---:|---:|---:|
+| Mehmonxona, apart-otel, butik-otel, motel, spa-mehmonxona | 24 | 901 | 1 556 |
+| Oilaviy mehmon uylari | 105 | 379 | 983 |
+| Xostellar | 26 | 304 | 822 |
+| Sanatoriy va sog‘lomlashtirish obyektlari | 6 | 200 | 413 |
+| Boshqa joylashtirish vositalari | 1 | 3 | 12 |
+| JAMI | 162 | 1 787 | 3 786 |
+
+Source description: 2024-yil PDF, 10-bet.
+
+## 8.2. 2025-YIL 1-SENTABR HOLATI
+
+| Joylashtirish vositasi turi | Obyektlar soni | Xonalar soni | Joylar soni |
+|---|---:|---:|---:|
+| Mehmonxona va o‘xshash obyektlar | 26 | 1 013 | 1 694 |
+| Oilaviy mehmon uylari | 106 | 384 | 993 |
+| Xostellar | 36 | 428 | 1 193 |
+| Sanatoriy va sog‘lomlashtirish obyektlari | 6 | 200 | 413 |
+| Boshqa joylashtirish vositalari | 1 | 3 | 12 |
+| JAMI | 175 | 2 028 | 4 305 |
+
+Source description: 2025-yil PDF, 10-bet.
+
+## 8.3. 2024–2025 COMPARISON
+
+| Ko‘rsatkich | 2024-yil | 2025-yil 1-sentabr | O‘zgarish |
+|---|---:|---:|---:|
+| Jami joylashtirish obyektlari | 162 | 175 | +13 |
+| Mehmonxonalar va o‘xshash obyektlar | 24 | 26 | +2 |
+| Oilaviy mehmon uylari | 105 | 106 | +1 |
+| Xostellar | 26 | 36 | +10 |
+| Sanatoriylar | 6 | 6 | 0 |
+| Boshqa obyektlar | 1 | 1 | 0 |
+| Xonalar soni | 1 787 | 2 028 | +241 |
+| Joylar soni | 3 786 | 4 305 | +519 |
+
+Analytical conclusion:
+
+"Andijon viloyatida joylashtirish obyektlari soni 13 taga oshgan. Eng katta o‘sish xostellar yo‘nalishida kuzatilgan: ularning soni 26 tadan 36 taga yetgan."
+
+Visual requirements:
+
+- Interactive donut chart showing accommodation structure.
+- 2024 versus 2025 comparison chart.
+- Category-specific statistics cards.
+- Animated growth indicators.
+- Rooms and beds comparison.
+- Filterable accommodation table.
+
+---
+
+# 9. HOTEL CAPACITY AND ROOM DISTRIBUTION
+
+Section title:
+
+**MEHMONXONALAR SONI, SIG‘IMI VA YULDUZLI TOIFALARI**
+
+## 9.1. 2024-YIL
+
+| Ko‘rsatkich | Miqdor |
+|---|---:|
+| Mehmonxonalar soni | 24 ta |
+| Xonalar soni | 901 ta |
+| Joylar soni | 1 556 ta |
+
+### 2024-YIL: XONA SIG‘IMI BO‘YICHA TAQSIMOT
+
+| Xonalar soni | Mehmonxonalar |
+|---|---:|
+| 1–10 xona | 1 |
+| 11–20 xona | 8 |
+| 21–30 xona | 5 |
+| 31–50 xona | 5 |
+| 51–100 xona | 3 |
+| 101–400 xona | 2 |
+| Jami | 24 |
+
+## 9.2. 2025-YIL 1-SENTABR
+
+| Ko‘rsatkich | Miqdor |
+|---|---:|
+| Mehmonxonalar soni | 26 ta |
+| Xonalar soni | 1 013 ta |
+| Joylar soni | 1 694 ta |
+
+### 2025-YIL: XONA SIG‘IMI BO‘YICHA TAQSIMOT
+
+| Xonalar soni | Mehmonxonalar |
+|---|---:|
+| 1–10 xona | 1 |
+| 11–20 xona | 9 |
+| 21–30 xona | 5 |
+| 31–50 xona | 5 |
+| 51–100 xona | 4 |
+| 101–400 xona | 2 |
+| Jami | 26 |
+
+Visual requirements:
+
+- Two separate year cards.
+- Horizontal animated bar charts.
+- Room-capacity distribution comparison.
+- Hotel count comparison.
+- Room and bed capacity indicators.
+
+Do not invent hotel star-category statistics. Display the separately supplied star-rated hotel list in the next section.
+
+---
+
+# 10. STAR-RATED HOTELS
+
+Section title:
+
+**YULDUZ TOIFASI KO‘RSATILGAN MEHMONXONALAR**
+
+Create an attractive hotel directory with image cards.
+
+Display star ratings visually using gold star icons.
+
+| № | Mehmonxona nomi | Yulduz darajasi | Manzil |
+|---|---|---|---|
+| 1 | Hamkor | 4 yulduz | Andijon shahri |
+| 2 | Plaza Palace | 3 yulduz | Mustaqillik ko‘chasi, 11 |
+| 3 | Royal 3 | 3 yulduz | Milliy Tiklanish ko‘chasi, 43 |
+| 4 | Elite | 3 yulduz | Bobur shoh ko‘chasi, 13B |
+
+Design:
+
+- Premium hotel cards.
+- Gold star-rating visualization.
+- Hotel name.
+- Location.
+- Hotel photograph where a verified photograph is available.
+- Search and filtering.
+- Separate filters for 3-star and 4-star hotels.
+
+Do not invent hotel ratings or add hotels that are not in this supplied list.
+
+---
+
+# 11. CERTIFIED ACCOMMODATION FACILITIES
+
+Section title:
+
+**SERTIFIKATLANGAN JOYLASHTIRISH VOSITALARI**
+
+Display the following properties listed in the Sanatori.uz catalogue as included in Uzbekistan's certified accommodation registry:
+
+1. Sultan Hotel Boutique
+2. Leo Hotel
+3. Çinor
+4. Saadat
+5. Andijon Xalqaro Mehmonxonasi
+6. Premier Hotel
+7. Safinat Great
+8. Oriental Hotel
+9. Yulduz
+10. Oltin Vodiy
+11. Toshkent
+12. Vella Elegant
+
+Create a hotel directory with search and filtering.
+
+Do not invent room counts, certificate dates, or star ratings for these 12 hotels in this catalogue section.
+
+Clearly distinguish this catalogue list from the detailed official registry table in the next section.
+
+---
+
+# 12. OFFICIAL CERTIFIED HOTEL REGISTRY
+
+Section title:
+
+**RASMIY DAVLAT REYESTRIDA QAYD ETILGAN ANDIJON MEHMONXONALARI**
+
+Source: O‘zbekiston Turizm xizmatlarini sertifikatlash markazi — joylashtirish vositalari reyestri.
+
+Display the exact supplied data:
+
+| № | Mehmonxona | Reyestrdagi xona soni | Sertifikat amal qilish muddati |
+|---|---|---:|---|
+| 1 | CHINOR | 66 | 10.06.2027 gacha |
+| 2 | SULTAN HOTEL BOUTIQUE | 19 | 14.04.2030 gacha |
+| 3 | LEO HOTEL | 6 | 03.04.2030 gacha |
+| 4 | ANDIJON INTERNATIONAL HOTEL | 107 | 22.12.2027 gacha |
+| 5 | REIKARTZ PAYITAXT HOTEL | 32 | 01.12.2027 gacha |
+| 6 | EMERY HOTEL | 25 | 30.09.2029 gacha |
+| 7 | PLAZA 2 | 20 | 13.06.2027 gacha |
+| 8 | O‘ZBEKXON HOTEL | 9 | 05.10.2031 gacha |
+
+Requirements:
+
+- Searchable hotel table.
+- Sortable columns.
+- Room count indicators.
+- Certificate expiration date display.
+- Attractive status badges.
+- Hotel location where supplied.
+- Do not invent missing information.
+- Do not merge this list with the separate 12-property catalogue list.
+
+---
+
+# 13. HALAL AND HALAL-FRIENDLY HOTELS
+
+Section title:
+
+**HALAL VA HALAL-FRIENDLY MEHMONXONALAR**
+
+Create a separate Muslim-friendly accommodation directory.
+
+Display these supplied properties and their stated information:
+
+| № | Mehmonxona | Halal bo‘yicha aniqlangan ma’lumot | Holati |
+|---|---|---|---|
+| 1 | Chinor Hotel | Ayrim bronlash platformalarida halal taomlar mavjudligi ko‘rsatilgan | Halal-Friendly |
+| 2 | Safia Guest House | Nonushta menyusida halal variantlar qayd etilgan | Halal-Friendly |
+| 3 | Mehran Hotel | Restoranida halal taomlar mavjudligi haqida ma’lumot bor | Halal-Friendly |
+| 4 | Bahra Hostel | Nonushta variantlari orasida halal taomlar qayd etilgan | Halal-Friendly |
+| 5 | Toshkent Hotel | Ayrim bronlash platformalarida halal nonushta qayd etilgan | Halal-Friendly |
+
+Visual requirements:
+
+- Muslim-friendly hotel cards.
+- Halal-Friendly badges.
+- Hotel names and available descriptions.
+- Search and filtering.
+- A clear distinction between Halal-Friendly service information and formal Halal certification.
+
+IMPORTANT:
+
+Do not label these hotels as formally Halal-certified unless a formal certificate is included in the supplied data.
+
+Do not invent Halal certificates, international Muslim-friendly awards, or certification numbers.
+
+---
+
+# 14. INTERNATIONAL HOTEL BRANDS AND FRANCHISING
+
+Section title:
+
+**XALQARO MEHMONXONA BRENDLARI VA FRANCHAYZING**
+
+Display:
+
+| № | Mehmonxona | Brend yoki tarmoq | Aniqlangan holat |
+|---|---|---|---|
+| 1 | Reikartz Payitaxt Andizhan | Reikartz | Xalqaro mehmonxona tarmog‘i nomi ostida faoliyat yuritishi ko‘rsatilgan |
+
+Create a premium international-brand profile card.
+
+Hotel:
+
+**REIKARTZ PAYITAXT ANDIZHAN**
+
+Brand:
+
+**REIKARTZ**
+
+Design:
+
+- Brand identity card.
+- International hotel network badge.
+- Hotel name.
+- Brand name.
+- Photograph only if a real verified image is available.
+- No fabricated hotel details.
+
+---
+
+# 15. 2026 TOURISM STATISTICS
+
+Section title:
+
+**ANDIJON VILOYATI — 2026-YIL TURIZM STATISTIKASI**
+
+Separate actual results, historical comparison data, and annual targets.
+
+Never mix actual results with plans.
+
+## 15.1. FOREIGN AND DOMESTIC TOURISTS — JANUARY–MARCH 2026
+
+According to the Uzbekistan National News Agency (UzA), in information published on 11 June 2026, the head of the Andijan Regional Tourism Department reported:
+
+| Ko‘rsatkich | 2026-yil yanvar–mart |
+|---|---:|
+| Xorijiy turistlar | 82 700 nafar |
+| Mahalliy turistlar | 223 200 nafar |
+| Turizm xizmatlari eksporti | 30,73 mln AQSH dollari |
+
+Display these as actual first-quarter results.
+
+## 15.2. 2026 ANNUAL TARGETS
+
+| Ko‘rsatkich | 2026-yil rejasi |
+|---|---:|
+| Xorijiy turistlar | 470 000 nafar |
+| Mahalliy turistlar | 1 800 000 nafar |
+| Turizm xizmatlari eksporti | 140 mln AQSH dollari |
+
+IMPORTANT:
+
+470,000 foreign tourists, 1,800,000 domestic tourists, and 140 million USD tourism-service exports are annual TARGETS.
+
+They are not actual achieved results.
+
+Use a separate visual design for targets:
+
+- "2026-YIL REJASI" badge.
+- Target progress cards.
+- Actual versus target only where the periods are comparable.
+- Do not calculate year-end achievement from only January–March data without explicitly explaining the period difference.
+
+Source: UzA.
+
+## 15.3. 2025 RESULTS — COMPARISON BASE
+
+According to official information published in June 2026:
+
+| Ko‘rsatkich | 2025-yil |
+|---|---:|
+| Xorijiy turistlar | 459 500 nafar |
+| Turizm xizmatlari eksporti | 135 mln AQSH dollari |
+
+These values are the historical comparison base for 2026 targets.
+
+Create a 2025 versus 2026 target comparison.
+
+## 15.4. ACCOMMODATION FACILITIES — 2026 DATA AVAILABILITY
+
+The National Statistics Committee's SIAT database currently provides annual accommodation statistics through 2025.
+
+The available 2025 indicator is:
+
+| Ko‘rsatkich | 2025-yil |
+|---|---:|
+| Ixtisoslashtirilgan joylashtirish vositalari | 41 ta |
+
+Do not present this as a 2026 actual result.
+
+Clearly label it as the latest available annual indicator in the supplied information.
+
+## 15.5. TOURISM SERVICES SECTOR
+
+Andijan Regional Statistics Department published a January 2026 service-sector press release.
+
+| Ko‘rsatkich | Miqdor |
+|---|---:|
+| 2026-yil yanvar oyida bozor xizmatlari hajmi | 3 882,4 mlrd so‘m |
+| 2025-yil yanvariga nisbatan o‘sish | 13,5% |
+
+Clearly identify this as the total market-services volume in Andijan Region, not tourism-services revenue alone.
+
+Create a separate economic statistics card.
+
+---
+
+# 16. ANALYTICS AND COMPARATIVE VISUALIZATIONS
+
+Create a dedicated analytics section.
+
+Required charts:
+
+1. Foreign tourist growth: 2023 versus 2024.
+2. Foreign tourist comparison: January–August 2024 versus January–August 2025.
+3. Domestic tourism: plan versus actual, 2024.
+4. Domestic tourism: plan versus actual, January–August 2025.
+5. Accommodation facilities: 2024 versus 2025.
+6. Accommodation category composition.
+7. Hotel count comparison.
+8. Hotel room capacity comparison.
+9. Hotel room-size distribution for 2024.
+10. Hotel room-size distribution for 2025.
+11. 2026 first-quarter tourism indicators.
+12. 2025 actual results versus 2026 annual targets.
+13. Tourism services exports: 2025 actual versus 2026 target.
+14. 2026 market-services volume and growth.
+
+Chart requirements:
+
+- Use Recharts, Chart.js, or another reliable visualization library.
+- Animated chart entrance.
+- Interactive tooltips.
+- Responsive design.
+- Proper Uzbek number formatting.
+- Clear labels and legends.
+- No fabricated values.
+- No missing categories silently removed.
+- Distinguish yearly totals from partial-year results.
+
+---
+
+# 17. TOURISM DESTINATIONS AND PHOTO GALLERY
+
+Section title:
+
+**ANDIJON VILOYATINING TURISTIK MANZILLARI**
+
+Create a visual destination gallery.
+
+Include real photographic material related to:
+
+- Andijon shahri.
+- Bobur memorial locations.
+- Jome masjidi.
+- Xonobod.
+- Imom Ota.
+- Andijonning tabiiy manzaralari.
+- Mahalliy tarixiy va madaniy meros obyektlari.
+- Dam olish maskanlari.
+
+Each destination card should include:
+
+- Real photograph.
+- Uzbek destination name.
+- Short description.
+- Location.
+- Category badge.
+
+Do not invent official visitor numbers, entrance fees, addresses, or opening hours.
+
+If a precise location detail is not included in the supplied information, show only the verified destination name.
+
+---
+
+# 18. DATA SOURCES AND TRANSPARENCY
+
+Section title:
+
+**MA’LUMOTLAR MANBALARI**
+
+Show the source information in a dedicated section.
+
+Sources supplied for this project:
+
+1. 2024-yil turizm statistikasi PDF — 10-bet.
+2. 2025-yil turizm statistikasi PDF — 10-bet.
+3. O‘zbekiston Milliy axborot agentligi — UzA, 11 June 2026.
+4. O‘zbekiston Milliy statistika qo‘mitasi — SIAT.
+5. Andijon viloyati statistika boshqarmasi — January 2026 service-sector press release.
+6. O‘zbekiston Turizm xizmatlarini sertifikatlash markazi — accommodation facilities registry.
+7. Sanatori.uz catalogue — certified accommodation facilities information.
+
+Create a source-information component for each data group.
+
+Every statistical section must display:
+
+- Reporting period.
+- Data status.
+- Source name.
+- Source link when available.
+- Last update date when available.
+
+Never fabricate URLs, publication dates, source documents, or official references.
+
+If the exact source URL is not provided, show the source name without inventing a link.
+
+---
+
+# 19. FINAL CONCLUSIONS
+
+Section title:
+
+**ANDIJON VILOYATI TURIZMINING UMUMIY TAHLILI**
+
+Create a professional conclusion section based strictly on the supplied statistics.
+
+The conclusion should discuss:
+
+1. Foreign tourist growth in 2024.
+2. Continued foreign tourist growth in the first eight months of 2025.
+3. Domestic tourism plan overachievement in 2024 and 2025.
+4. Growth in accommodation facilities from 162 to 175.
+5. Growth in rooms from 1,787 to 2,028.
+6. Growth in accommodation places from 3,786 to 4,305.
+7. Hostel growth from 26 to 36.
+8. Hotel growth from 24 to 26.
+9. The available 2026 first-quarter tourist and tourism-export results.
+10. The 2026 annual targets and the distinction between targets and actual results.
+
+Do not create additional statistics.
+
+Do not invent causal explanations that are not supported by the supplied data.
+
+---
+
+# 20. TECHNICAL REQUIREMENTS
+
+Preferred technology stack:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Recharts.
+- Lucide Icons.
+- Framer Motion.
+- Supabase or Firebase for optional database integration.
+- HTML/CSS/JavaScript for a standalone deployable version if required.
+
+The final project must include:
+
+- Complete source code.
+- Responsive desktop and mobile layouts.
+- Functional navigation.
+- Interactive charts.
+- Animated number counters.
+- Scroll-triggered animations.
+- Searchable hotel tables.
+- Functional filters.
+- Real image assets.
+- Image loading fallbacks.
+- Uzbek-language PDF export.
+- Print-friendly reports.
+- SEO metadata.
+- Accessible navigation.
+- Fast loading and optimized images.
+
+### Animation requirements
+
+Use polished animations, not excessive distracting effects.
+
+Include:
+
+- Smooth page scrolling.
+- Fade-in and slide-up section transitions.
+- Animated numerical counters.
+- Animated chart rendering.
+- Hover effects on cards.
+- Interactive buttons.
+- Floating hero statistic cards.
+- Smooth dropdown and mobile menu transitions.
+- Animated progress bars.
+- Subtle image zoom on hover.
+
+---
+
+# 21. ADMIN PANEL — OPTIONAL FUTURE-READY STRUCTURE
+
+Prepare the application architecture for an administrator panel.
+
+The admin panel should eventually support:
+
+- Secure administrator login.
+- Editing statistical records.
+- Adding and editing hotel records.
+- Updating certification information.
+- Managing hotel photographs.
+- Managing tourism destinations.
+- Updating source information.
+- Exporting reports to PDF.
+- Managing dashboard content.
+
+Do not expose administrator controls on the public website.
+
+Do not create fake login functionality that only looks operational.
+
+If backend authentication and database are not configured, clearly identify the admin panel as a future integration component.
+
+---
+
+# 22. DATA ACCURACY — NON-NEGOTIABLE RULES
+
+The supplied data is the foundation of the website.
+
+Follow these rules strictly:
+
+1. Include every supplied statistical indicator.
+2. Include every supplied hotel name.
+3. Include every supplied certificate expiration date.
+4. Include every supplied room count.
+5. Include all supplied hotel star ratings.
+6. Include all five Halal-Friendly hotel entries.
+7. Include the Reikartz Payitaxt Andizhan international-brand entry.
+8. Include every 2026 first-quarter result.
+9. Include all 2026 annual targets.
+10. Include the 2025 comparison data.
+11. Include the specialized accommodation indicator.
+12. Include the January 2026 market-services indicator.
+13. Preserve all reporting periods.
+14. Never confuse annual results with partial-year results.
+15. Never confuse plans with actual results.
+16. Never invent missing hotel information.
+17. Never invent star ratings.
+18. Never invent certificates.
+19. Never fabricate hotel photographs.
+20. Never silently delete or replace supplied data.
+21. Do not merge different source lists unless the user explicitly requests it.
+22. Do not change the project name.
+23. Do not expand the website beyond Andijan Region.
+
+If a value is unavailable, preserve the relevant record and display "Ma’lumot keltirilmagan" rather than inventing a value.
+
+The final result must be a complete, polished, data-rich regional tourism statistics platform.
+
+---
+
+# 23. FINAL DELIVERY
+
+Deliver a fully working website named:
+
+**INANDIJAN**
+
+The website must be:
+
+- Entirely in Uzbek.
+- Focused exclusively on Andijan Region.
+- Visually premium.
+- Rich in real photographs.
+- Rich in interactive charts.
+- Fully responsive.
+- Smoothly animated.
+- Organized into separate navigable sections.
+- Based on all supplied statistics.
+- Ready for GitHub deployment.
+
+Provide:
+
+1. Complete project source code.
+2. `index.html` or a complete React application.
+3. CSS and JavaScript files.
+4. Local image assets.
+5. README installation instructions.
+6. GitHub Pages deployment instructions.
+7. A ZIP archive of the complete project.
+
+Do not deliver a static mockup or a screenshot.
+
+Build the actual functioning website.

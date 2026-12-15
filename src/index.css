@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-950: #091d15;
+  --color-forest-900: #0f2e22;
+  --color-forest-800: #164030;
+  --color-emerald-700: #1b5e43;
+  --color-emerald-600: #237453;
+  --color-olive-600: #556b4f;
+  --color-olive-400: #7f9678;
+  --color-ivory-50: #fcfbf8;
+  --color-ivory-100: #f7f4ec;
+  --color-ivory-200: #ebe5d8;
+  --color-sage-50: #eef4ef;
+  --color-sage-100: #dfebe2;
+  --color-gold-600: #99762f;
+  --color-gold-500: #b89242;
+  --color-gold-400: #d1b067;
+  --color-ink-900: #171c19;
+  --color-ink-700: #3a443e;
+  --color-ink-500: #5e6b63;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    color: var(--color-ink-900);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-friendly Uzbek statistical report styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171c19 !important;
+    font-size: 11pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .print-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+}

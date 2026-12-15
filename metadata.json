@@ -1,0 +1,6 @@
+{
+  "name": "INANDIJAN",
+  "description": "Andijon viloyati turizm statistikasi, mehmonxona infratuzilmasi va tahliliy ma'lumotlar platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
